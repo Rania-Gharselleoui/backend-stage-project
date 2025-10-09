@@ -35,13 +35,17 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     Role role;
 
-    // 🔹 Attribut spécifique pour l’enseignant (optionnel)
-    String disponibilite;
+    @ElementCollection
+    List<String> disponibilite;
+
+    String classes;
 
     // Constructeur par défaut
     public User() {}
 
-    public User(Long id, String firstname, String lastname, String email, String password, Role role, String disponibilite) {
+    // Constructeur complet corrigé
+    public User(Long id, String firstname, String lastname, String email, String password,
+                Role role, List<String> disponibilite, String classes) {
         this.id = id;
         this.firstname = firstname;
         this.lastname = lastname;
@@ -49,12 +53,15 @@ public class User implements UserDetails {
         this.password = password;
         this.role = role;
         this.disponibilite = disponibilite;
+        this.classes = classes;
     }
 
-    // Builder (sans sous-classes maintenant)
+    // Builder
     public static UserBuilder builder() {
         return new UserBuilder();
     }
+
+
 
     public static class UserBuilder {
         private Long id;
@@ -63,7 +70,8 @@ public class User implements UserDetails {
         private String email;
         private String password;
         private Role role;
-        private String disponibilite;
+        private List<String> disponibilite;
+        private String classes;
 
         public UserBuilder id(Long id) { this.id = id; return this; }
         public UserBuilder firstname(String firstname) { this.firstname = firstname; return this; }
@@ -71,10 +79,11 @@ public class User implements UserDetails {
         public UserBuilder email(String email) { this.email = email; return this; }
         public UserBuilder password(String password) { this.password = password; return this; }
         public UserBuilder role(Role role) { this.role = role; return this; }
-        public UserBuilder disponibilite(String disponibilite) { this.disponibilite = disponibilite; return this; }
+        public UserBuilder disponibilite(List<String> disponibilite) { this.disponibilite = disponibilite; return this; }
+        public UserBuilder classes(String classes) { this.classes = classes; return this; }
 
         public User build() {
-            return new User(id, firstname, lastname, email, password, role, disponibilite);
+            return new User(id, firstname, lastname, email, password, role, disponibilite, classes);
         }
     }
 
@@ -99,28 +108,17 @@ public class User implements UserDetails {
     @Override
     public boolean isEnabled() { return true; }
 
+    // Getters et setters explicites pour les nouveaux champs
+    public List<String> getDisponibilite() { return disponibilite; }
+    public void setDisponibilite(List<String> disponibilite) { this.disponibilite = disponibilite; }
 
+    public String getClasses() {
+        return classes;
+    }
 
-    // 🔹 Getters et setters explicites
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getFirstname() { return firstname; }
-    public void setFirstname(String firstname) { this.firstname = firstname; }
-
-    public String getLastname() { return lastname; }
-    public void setLastname(String lastname) { this.lastname = lastname; }
-
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
-
-    @Override
-    public String getPassword() { return password; }
-    public void setPassword(String password) { this.password = password; }
-
-    public Role getRole() { return role; }
-    public void setRole(Role role) { this.role = role; }
-
+    public void setClasses(String classes) {
+        this.classes = classes;
+    }
 
 }
 

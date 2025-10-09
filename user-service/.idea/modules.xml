@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/backendspring.iml" filepath="$PROJECT_DIR$/.idea/backendspring.iml" />
+      <module fileurl="file://$PROJECT_DIR$/backendspring/backendspring.iml" filepath="$PROJECT_DIR$/backendspring/backendspring.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/user-service.iml" filepath="$PROJECT_DIR$/.idea/user-service.iml" />
     </modules>
   </component>
 </project>
