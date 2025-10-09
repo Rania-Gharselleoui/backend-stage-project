@@ -1,6 +1,7 @@
 package com.example.springmicrotwo.repositories;
 
 import com.example.springmicrotwo.entities.Occupation;
+import com.example.springmicrotwo.entities.Salle;
 import feign.Param;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -30,8 +31,12 @@ public interface OccupationRepository extends JpaRepository<Occupation, Long> {
     ;
 
 
+    List<Occupation> findBySalleAndDateDebutLessThanEqualAndDateFinGreaterThanEqual(
+            Salle salle,
+            LocalDateTime dateFin,
+            LocalDateTime dateDebut
+    );
 
 
-
-
+    List<Occupation> findBySalleIsNull();
 }

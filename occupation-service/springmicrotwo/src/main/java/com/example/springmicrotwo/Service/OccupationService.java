@@ -10,13 +10,15 @@ import java.util.List;
 
 public interface OccupationService {
     OccupationResponse createOccupation(OccupationCreateRequest request);
-    OccupationResponse mapToResponse(Occupation occupation);
-    List<OccupationResponse> getAllOccupations();
-    OccupationResponse getOccupationById(Long id);
+
+    List<OccupationDTO> getAllOccupations();
+    OccupationDTO getOccupationById(Long id);
     void deleteOccupation(Long id);
 
 
 
 
     List<OccupationDTO> findByDateRange(LocalDateTime dateDebut, LocalDateTime dateFin);
+    List<OccupationDTO> findByIds(List<Long> ids);
+
 }

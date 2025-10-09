@@ -1,4 +1,34 @@
 package com.example.springmicrotwo.Controller;
 
+import com.example.springmicrotwo.DTO.OccupationCreateRequest;
+import com.example.springmicrotwo.DTO.OccupationRequestDTO;
+import com.example.springmicrotwo.DTO.OccupationResponse;
+import com.example.springmicrotwo.Service.AIService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/ai")
 public class AIController {
+
+
+    @Autowired
+    private AIService aiService;
+
+    /**
+     * Ajouter une occupation automatiquement avec AI via RequestBody
+     */
+    @PostMapping("/create")
+    public OccupationResponse addOccupationWithAI(@RequestBody OccupationRequestDTO request) {
+        return aiService.generateOccupationWithAI(
+                request.getName(),
+                request.getSalleId(),
+                request.getDateDebut(),
+                request.getDateFin()
+        );
+    }
 }

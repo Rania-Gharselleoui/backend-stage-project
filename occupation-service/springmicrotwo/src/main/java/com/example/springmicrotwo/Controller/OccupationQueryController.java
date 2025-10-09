@@ -4,6 +4,7 @@ import com.example.springmicrotwo.DTO.OccupationDTO;
 import com.example.springmicrotwo.Service.OccupationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -30,4 +31,10 @@ public class OccupationQueryController {
 
         return occupationService.findByDateRange(dateDebut, dateFin);
     }
+    @GetMapping("/byIds")
+    public ResponseEntity<List<OccupationDTO>> getOccupationsByIds(@RequestParam List<Long> ids) {
+        List<OccupationDTO> occupations = occupationService.findByIds(ids);
+        return ResponseEntity.ok(occupations);
+    }
+
 }

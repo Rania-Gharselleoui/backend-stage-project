@@ -1,10 +1,12 @@
 package com.example.springmicrotwo.DTO;
 
 import com.example.springmicrotwo.entities.TypeSalle;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-// dto/SalleMinimalDTO.java
-public record SalleMinimalDTO(Long id
-        , String nomsalle,
-                              Integer capacity,
+public record SalleMinimalDTO(
+        Long id,
+         String name,
+        Integer capacity,
+        TypeSalle typeSalle
+) {}
 
-                              TypeSalle typeSalle) {}

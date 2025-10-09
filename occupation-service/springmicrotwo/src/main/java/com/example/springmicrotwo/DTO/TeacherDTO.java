@@ -1,6 +1,13 @@
 package com.example.springmicrotwo.DTO;
 
-public record TeacherDTO(
-        Long id, String firstName, String lastName, String email, String disponibilite) {
+import java.util.List;
 
-}
+public record TeacherDTO(
+        Long id,
+
+        String email,
+
+        String classe ,
+        List<String> disponibilite
+
+) {}

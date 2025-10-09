@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/springmicrotwo.iml" filepath="$PROJECT_DIR$/.idea/springmicrotwo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/occupation-service.iml" filepath="$PROJECT_DIR$/.idea/occupation-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/springmicrotwo/springmicrotwo.iml" filepath="$PROJECT_DIR$/springmicrotwo/springmicrotwo.iml" />
     </modules>
   </component>
 </project>

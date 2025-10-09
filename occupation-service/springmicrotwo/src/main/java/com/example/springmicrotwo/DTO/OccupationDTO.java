@@ -1,6 +1,8 @@
 package com.example.springmicrotwo.DTO;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 public record OccupationDTO(
         Long id,
@@ -8,9 +10,9 @@ public record OccupationDTO(
         LocalDateTime dateDebut,
         LocalDateTime dateFin,
         String typeOccupation,
-        Long teacherId,
-        String teacherEmail,
-        Long studentId,
-        String studentEmail,
-        Long salleId
+        List<Long> teacherIds,
+        List<String> teacherEmails,
+        List<Long> studentIds,
+        List<String> studentEmails,
+        SalleMinimalDTO salle //
 ) {}

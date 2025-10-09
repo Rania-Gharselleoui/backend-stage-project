@@ -6,8 +6,13 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 
@@ -28,14 +33,47 @@ public class Occupation {
     @Enumerated(EnumType.STRING)
     TypeOccupation typeOccupation;
 
-    // IDs distants venant de MS1 (pas de relation JPA ici)
-    Long teacherId;
+    // Plusieurs enseignants
+    @ElementCollection
+    @CollectionTable(
+            name = "occupation_teacher_ids",
+            joinColumns = @JoinColumn(name = "occupation_id")
+    )
+    @Column(name = "teacher_id")
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    List<Long> teacherIds = new ArrayList<>();
 
-     Long studentId; // nullable selon type
-    String studentEmail;
-    String teacherEmail;
+    @ElementCollection
+    @CollectionTable(
+            name = "occupation_teacher_emails",
+            joinColumns = @JoinColumn(name = "occupation_id")
+    )
+    @Column(name = "teacher_email")
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    List<String> teacherEmails = new ArrayList<>();
+
+    // Plusieurs étudiants
+    @ElementCollection
+    @CollectionTable(
+            name = "occupation_student_ids",
+            joinColumns = @JoinColumn(name = "occupation_id")
+    )
+    @Column(name = "student_id")
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    List<Long> studentIds = new ArrayList<>();
+
+    @ElementCollection
+    @CollectionTable(
+            name = "occupation_student_emails",
+            joinColumns = @JoinColumn(name = "occupation_id")
+    )
+    @Column(name = "student_email")
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    List<String> studentEmails = new ArrayList<>();
+
 
     @ManyToOne
+    @JoinColumn(name = "salle_id")
     Salle salle;
     public long getId() {
         return id;
@@ -77,21 +115,7 @@ public class Occupation {
         this.typeOccupation = typeOccupation;
     }
 
-    public Long getTeacherId() {
-        return teacherId;
-    }
 
-    public void setTeacherId(Long teacherId) {
-        this.teacherId = teacherId;
-    }
-
-    public Long getStudentId() {
-        return studentId;
-    }
-
-    public void setStudentId(Long studentId) {
-        this.studentId = studentId;
-    }
 
     public Salle getSalle() {
         return salle;
@@ -100,22 +124,46 @@ public class Occupation {
     public void setSalle(Salle salle) {
         this.salle = salle;
     }
-    public String getTeacherEmail() {
-        return teacherEmail;
-    }
-    public String getStudentEmail() {
-        return studentEmail;
-    }
-    public void setStudentEmail(String studentEmail) {
-        this.studentEmail = studentEmail;
-    }
-    public void setTeacherEmail(String teacherEmail) {
-        this.teacherEmail = teacherEmail;
+    // Getters et Setters
+    public List<Long> getTeacherIds() {
+        return teacherIds;
     }
 
+    public void setTeacherIds(List<Long> teacherIds) {
+        this.teacherIds = teacherIds;
+    }
+
+    public List<String> getTeacherEmails() {
+        return teacherEmails;
+    }
+
+    public void setTeacherEmails(List<String> teacherEmails) {
+        this.teacherEmails = teacherEmails;
+    }
+
+    public List<Long> getStudentIds() {
+        return studentIds;
+    }
+
+    public void setStudentIds(List<Long> studentIds) {
+        this.studentIds = studentIds;
+    }
+
+    public List<String> getStudentEmails() {
+        return studentEmails;
+    }
+
+    public void setStudentEmails(List<String> studentEmails) {
+        this.studentEmails = studentEmails;
+    }
+
+
+
+    }
 
 
 
 
 
-}
+
+
