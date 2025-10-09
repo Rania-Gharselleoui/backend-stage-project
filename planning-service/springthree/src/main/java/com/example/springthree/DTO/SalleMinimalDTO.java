@@ -1,4 +1,12 @@
 package com.example.springthree.DTO;
 
-public class SalleMinimalDTO {
-}
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+
+public record SalleMinimalDTO(
+        Long id,
+        String name,
+        Integer capacity
+
+) {}

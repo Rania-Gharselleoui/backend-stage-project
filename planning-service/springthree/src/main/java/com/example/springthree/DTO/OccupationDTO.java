@@ -3,6 +3,7 @@ package com.example.springthree.DTO;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 
 public record OccupationDTO(
@@ -11,9 +12,10 @@ public record OccupationDTO(
         LocalDateTime dateDebut,
         LocalDateTime dateFin,
         String typeOccupation,
-        Long teacherId,
-        String teacherEmail,
-        Long studentId,
-        String studentEmail,
-        Long salleId
+        List<Long> teacherIds,
+        List<String> teacherEmails,
+        List<Long> studentIds,
+        List<String> studentEmails,
+        SalleMinimalDTO salle   // ⚡ remplacer salleId par la salle complète
 ) {}
+

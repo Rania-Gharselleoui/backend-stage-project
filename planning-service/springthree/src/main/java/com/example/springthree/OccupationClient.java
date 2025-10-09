@@ -22,5 +22,8 @@ public interface OccupationClient {
             @RequestParam("dateDebut") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateDebut,
             @RequestParam("dateFin")   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateFin
     );
+    // 🔹 Nouveau endpoint : fetch occupations par liste d'IDs
+    @GetMapping("/api/occupations/search/byIds")
+    List<OccupationDTO> getOccupationsByIds(@RequestParam("ids") List<Long> ids);
 }
 
